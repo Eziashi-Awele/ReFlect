@@ -1,0 +1,37 @@
+# Secrets & environment files (NEVER commit these)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Java / Spring Boot (Maven & Gradle)
+target/
+build/
+.gradle/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+!.mvn/wrapper/maven-wrapper.jar
+*.war
+*.class
+
+# Frontend (Node / React / Vite / Next)
+node_modules/
+dist/
+.next/
+out/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+!terraform.tfvars.example
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
