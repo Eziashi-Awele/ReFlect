@@ -12,3 +12,23 @@ output "backend_iam_role_arn" {
   description = "IAM Role ARN for backend compute to access S3"
   value       = aws_iam_role.backend_app.arn
 }
+
+output "rds_endpoint" {
+  description = "RDS PostgreSQL endpoint (host:port) for SPRING_DATASOURCE_URL"
+  value       = aws_db_instance.postgres.endpoint
+}
+
+output "rds_db_name" {
+  description = "RDS PostgreSQL database name"
+  value       = aws_db_instance.postgres.db_name
+}
+
+output "ec2_instance_id" {
+  description = "EC2 instance ID (for AWS SSM Session Manager)"
+  value       = aws_instance.app.id
+}
+
+output "ec2_public_ip" {
+  description = "Public IPv4 address of the EC2 app server"
+  value       = aws_instance.app.public_ip
+}
