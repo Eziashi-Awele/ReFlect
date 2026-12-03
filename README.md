@@ -13,7 +13,7 @@ Run PostgreSQL, LocalStack (local AWS S3), and Adminer locally:
 
     cd cloud-infra/local
     chmod +x init-aws.sh
-    docker compose up -d
+    docker compose up -d   # or docker-compose up -d on Compose v1
 
 - **PostgreSQL:**  ( / )
 - **LocalStack (S3):** 

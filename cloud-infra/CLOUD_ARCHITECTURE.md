@@ -2,7 +2,8 @@
 
 **Course:** CPE434 — Software Engineering I (Covenant University)  
 **Target Platform:** Amazon Web Services (AWS)  
-**Target Submission:** Friday, December 11, 2026  
+**Backend Stack:** Java 25 / Spring Boot 4.2.0 (Maven) + PostgreSQL  
+**Target Demo:** Friday, December 4, 2026  
 
 ---
 
@@ -46,21 +47,16 @@ To ensure smooth deployment next week, Backend and Frontend should follow these 
 
 ---
 
-## 4. Cloud Engineer Timeline (Dec 1 – Dec 11)
+## 4. Cloud Engineer Timeline (Dec 1 – Dec 4)
 
-- **Dec 1–2 (Today/Tomorrow — Independent Setup):**
-  - Spin up local Postgres + LocalStack S3 with Docker (`local/docker-compose.yml`).
-  - Validate Terraform IaC (`terraform/`).
-  - Collect stack details, repo access, and `.env` requirements from Frontend & Backend.
-- **Dec 3–5 (Sprint 1 / Mid-week Integration):**
-  - Write `Dockerfile` for Backend and Frontend.
-  - Provision AWS S3 bucket, RDS PostgreSQL, and ECR/EC2 (or ECS) via Terraform.
-  - Hook up GitHub Actions CI checks on PRs.
-- **Dec 6–8 (Sprint 2 — Staging Deployment):**
-  - Deploy Frontend + Backend + Chat to AWS staging environment.
-  - Test end-to-end file uploads (`CompletionProof`, `profilePicture`, chat attachments), CORS, and HTTPS.
-- **Dec 9–10 (Lockdown & QA Support):**
-  - Run load/smoke tests with Testing & QA (`Adogbo Joshua`).
-  - Verify DB backups, CloudWatch logs, and clean seed/demo data for presentation.
-- **Dec 11 (Submission Day):**
-  - Live demo verification + final documentation handover.
+- **Dec 1–2 (Repo & Local Stack):**
+  - Initialize GitHub repo structure, `.gitignore`, `.gitattributes`, and CI (`ci.yml`).
+  - Spin up local Postgres 16 + LocalStack S3 with Docker (`local/docker-compose.yml`).
+  - Provision base S3 bucket, ECR repo, IAM role, and security groups in Terraform.
+- **Dec 3 (Infra & App Integration):**
+  - Align `.env.example` and database configuration with Spring Boot (`Java 25` / `Maven`).
+  - Finalize compute (`ec2.tf`) and database wiring (`rds.tf` or managed Postgres).
+  - Containerize Spring Boot with a multi-stage `Dockerfile`.
+- **Dec 4 (Demo Day):**
+  - Deploy live environment to AWS, seed sample demo data, and verify end-to-end with QA & PO.
+  - Run `terraform destroy` after grading to keep Free Tier usage clean.

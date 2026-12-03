@@ -93,7 +93,7 @@ resource "aws_ecr_lifecycle_policy" "backend" {
 }
 
 # ------------------------------------------------------------------------------
-# IAM Role for Backend Host (EC2/ECS) to Access S3 Without Hardcoded Keys
+# IAM Role & Instance Profile for EC2 Backend Host (S3 + SSM, No Hardcoded Keys)
 # ------------------------------------------------------------------------------
 resource "aws_iam_role" "backend_app" {
   name = "${var.project_name}-backend-role-${var.environment}"
@@ -104,7 +104,7 @@ resource "aws_iam_role" "backend_app" {
       {
         Effect = "Allow"
         Principal = {
-          Service = ["ec2.amazonaws.com", "ecs-tasks.amazonaws.com"]
+          Service = "ec2.amazonaws.com"
         }
         Action = "sts:AssumeRole"
       }
@@ -134,4 +134,22 @@ resource "aws_iam_role_policy" "backend_s3_access" {
       }
     ]
   })
+}
+
+# Allows connecting to EC2 via AWS Systems Manager (Session Manager) without opening port 22
+resource "aws_iam_role_policy_attachment" "backend_ssm" {
+  role       = aws_iam_role.backend_app.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}
+
+# Allows EC2 to pull backend Docker images from ECR
+resource "aws_iam_role_policy_attachment" "backend_ecr_read" {
+  role       = aws_iam_role.backend_app.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
+}
+
+# EC2 attaches an Instance Profile (a wrapper around the IAM Role)
+resource "aws_iam_instance_profile" "backend_app" {
+  name = "${var.project_name}-backend-profile-${var.environment}"
+  role = aws_iam_role.backend_app.name
 }
