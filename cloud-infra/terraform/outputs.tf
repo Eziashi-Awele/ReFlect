@@ -32,3 +32,8 @@ output "ec2_public_ip" {
   description = "Public IPv4 address of the EC2 app server"
   value       = aws_instance.app.public_ip
 }
+
+output "cloudfront_url" {
+  description = "HTTPS URL via CloudFront (campus-firewall safe)"
+  value       = "https://${aws_cloudfront_distribution.app.domain_name}"
+}
