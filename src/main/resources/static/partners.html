@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partners — ReFlect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/dashboard.html">ReFlect</a>
+      <div class="nav-links">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/goals.html">Goals</a>
+        <a href="/partners.html" aria-current="page">Partners</a>
+        <button id="logoutButton" class="secondary" type="button">Log out</button>
+      </div>
+    </div>
+  </nav>
+  <main class="container">
+    <header class="page-heading">
+      <p class="eyebrow">Grow together</p>
+      <h1>Accountability partners</h1>
+      <p class="muted">Find fellow students, manage requests, and encourage each other’s progress.</p>
+    </header>
+    <p id="pageMessage" class="form-message" role="status" hidden></p>
+    <div class="two-column">
+      <div class="stack">
+        <section class="card">
+          <h2>Find students</h2>
+          <form id="searchForm" class="search-row">
+            <label class="sr-only" for="searchQuery">Search by name or programme</label>
+            <input id="searchQuery" type="search" maxlength="100" placeholder="Search by name or programme">
+            <button type="submit">Search</button>
+          </form>
+          <div id="searchResults" class="stack" style="margin-top:16px">
+            <p class="muted">Search to find other students.</p>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-heading">
+            <h2>Incoming requests</h2>
+            <span id="incomingCount" class="badge">0</span>
+          </div>
+          <div id="incomingRequests" class="stack"></div>
+        </section>
+      </div>
+      <section class="card">
+        <div class="card-heading">
+          <h2>Your partners</h2>
+          <span id="partnerCount" class="badge">0</span>
+        </div>
+        <div id="partnersList" class="stack"></div>
+      </section>
+    </div>
+    <section id="progressPanel" class="card" style="margin-top:20px" hidden>
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">Shared progress</p>
+          <h2 id="progressHeading">Partner goals</h2>
+        </div>
+        <button id="closeProgress" class="secondary" type="button">Close</button>
+      </div>
+      <div id="partnerProgress" class="stack"></div>
+    </section>
+  </main>
+  <script type="module" src="/partners.js"></script>
+</body>
+</html>

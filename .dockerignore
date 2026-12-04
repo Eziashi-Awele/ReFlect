@@ -1,0 +1,11 @@
+.git
+.github
+.env
+.env.*
+target
+build
+node_modules
+cloud-infra
+*.md
+*.docx
+*.pdf
