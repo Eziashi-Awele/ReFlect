@@ -519,6 +519,12 @@ h3 {
   }
 }
 
-.nav-links a.btn-primary {
-  color: #ffffff;
+
+.nav-links a.btn-primary,
+.nav-links a.btn-primary:visited {
+  color: #ffffff !important;
+}
+
+.stat-grid .card + .card {
+  margin-top: 0;
 }
