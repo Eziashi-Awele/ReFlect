@@ -518,3 +518,7 @@ h3 {
     flex-direction: column;
   }
 }
+
+.nav-links a.btn-primary {
+  color: #ffffff;
+}
