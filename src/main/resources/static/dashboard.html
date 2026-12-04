@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — ReFlect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css?v=2">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/dashboard.html">ReFlect</a>
+      <div class="nav-links">
+        <a href="/dashboard.html" aria-current="page">Dashboard</a>
+        <a href="/goals.html">Goals</a>
+        <a href="/partners.html">Partners</a>
+        <button id="logoutButton" class="secondary" type="button">Log out</button>
+      </div>
+    </div>
+  </nav>
+  <main class="container">
+    <header class="page-heading">
+      <p class="eyebrow">Your accountability space</p>
+      <h1 id="welcomeHeading">Welcome</h1>
+      <p class="muted">A clear view of your goals, today's tasks, and your support network.</p>
+    </header>
+    <p id="dashboardMessage" class="form-message" role="status" hidden></p>
+    <section class="stat-grid" aria-label="Accountability summary">
+      <article class="card stat-card">
+        <span id="activeGoalCount" class="stat-value">—</span>
+        <span class="stat-label">Active goals</span>
+      </article>
+      <article class="card stat-card">
+        <span id="todayTaskCount" class="stat-value">—</span>
+        <span class="stat-label">Tasks due today</span>
+      </article>
+      <article class="card stat-card">
+        <span id="completionRate" class="stat-value">—</span>
+        <span class="stat-label">Today's completion</span>
+      </article>
+      <article class="card stat-card">
+        <span id="incomingCount" class="stat-value">—</span>
+        <span class="stat-label">Incoming requests</span>
+      </article>
+    </section>
+    <div class="dashboard-grid">
+      <div class="stack">
+        <section class="card">
+          <div class="card-heading">
+            <h2>Today's tasks</h2>
+            <a class="button secondary" href="/goals.html">Manage goals</a>
+          </div>
+          <p id="taskSummary" class="muted">Loading your tasks…</p>
+          <div id="todayTasks" class="stack"></div>
+        </section>
+        <section class="card">
+          <div class="card-heading">
+            <h2>Recent goals</h2>
+            <a class="button secondary" href="/goals.html">View all</a>
+          </div>
+          <div id="recentGoals" class="stack"></div>
+        </section>
+      </div>
+      <aside class="card">
+        <div class="card-heading">
+          <h2>Your partners</h2>
+          <a class="button secondary" href="/partners.html">Find partners</a>
+        </div>
+        <div id="partnersList" class="stack"></div>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="/dashboard.js"></script>
+</body>
+</html>

@@ -35,3 +35,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.iml
+
+# Frontend local Supabase config
+src/main/resources/static/supabase-config.js

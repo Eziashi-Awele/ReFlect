@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goals — ReFlect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css?v=2">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/dashboard.html">ReFlect</a>
+      <div class="nav-links">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/goals.html" aria-current="page">Goals</a>
+        <a href="/partners.html">Partners</a>
+        <button id="logoutButton" class="secondary" type="button">Log out</button>
+      </div>
+    </div>
+  </nav>
+  <main class="container">
+    <header class="page-heading">
+      <p class="eyebrow">Plan with purpose</p>
+      <h1>Your goals</h1>
+      <p class="muted">Set a direction, then make steady progress with daily tasks.</p>
+    </header>
+    <p id="pageMessage" class="form-message" role="status" hidden></p>
+    <div class="two-column">
+      <section class="card">
+        <h2 id="goalFormHeading">Create a goal</h2>
+        <form id="goalForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="goalCategory">Category</label>
+              <select id="goalCategory" required>
+                <option value="ACADEMIC">Academic</option>
+                <option value="PERSONAL">Personal</option>
+                <option value="SPIRITUAL">Spiritual</option>
+                <option value="CUSTOM">Custom</option>
+              </select>
+            </div>
+            <div id="customCategoryField" class="field" hidden>
+              <label for="customCategory">Custom category</label>
+              <input id="customCategory" maxlength="80">
+            </div>
+            <div class="field full">
+              <label for="goalTitle">Title</label>
+              <input id="goalTitle" maxlength="160" required>
+            </div>
+            <div class="field full">
+              <label for="goalDescription">Description</label>
+              <textarea id="goalDescription" maxlength="2000"></textarea>
+            </div>
+            <div class="field">
+              <label for="goalStartDate">Start date</label>
+              <input id="goalStartDate" type="date" required>
+            </div>
+            <div class="field">
+              <label for="goalTargetDate">Target date</label>
+              <input id="goalTargetDate" type="date" required>
+            </div>
+            <div class="field">
+              <label for="goalStatus">Status</label>
+              <select id="goalStatus" required>
+                <option value="ACTIVE">Active</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="PAUSED">Paused</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="saveGoalButton" type="submit">Create goal</button>
+            <button id="cancelGoalEdit" class="secondary" type="button" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+      <section class="card">
+        <div class="card-heading">
+          <h2>Your goals</h2>
+          <span id="goalCount" class="badge">0</span>
+        </div>
+        <div id="goalsList" class="stack">
+          <p class="muted">Loading your goals…</p>
+        </div>
+      </section>
+    </div>
+    <section id="tasksSection" class="card" style="margin-top:20px" hidden>
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">Daily actions</p>
+          <h2 id="selectedGoalTitle">Tasks</h2>
+        </div>
+        <span id="taskCount" class="badge">0 tasks</span>
+      </div>
+      <form id="taskForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="taskTitle">Task</label>
+            <input id="taskTitle" maxlength="160" required>
+          </div>
+          <div class="field">
+            <label for="taskDueDate">Due date</label>
+            <input id="taskDueDate" type="date" required>
+          </div>
+          <div class="field full">
+            <label for="taskDescription">Description</label>
+            <textarea id="taskDescription" maxlength="2000"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button id="saveTaskButton" type="submit">Add task</button>
+          <button id="cancelTaskEdit" class="secondary" type="button" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <div id="tasksList" class="stack" style="margin-top:20px"></div>
+    </section>
+  </main>
+  <script type="module" src="/goals.js"></script>
+</body>
+</html>
